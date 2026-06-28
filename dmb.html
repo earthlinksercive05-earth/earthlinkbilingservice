@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .shell {
+            min-height: 100vh;
+            background: #1A1714;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .ghost-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            gap: 8px;
+            opacity: 0.4;
+        }
+
+        .ghost-logo-sq {
+            width: 22px;
+            height: 22px;
+            background: #E8600A;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ghost-logo-sq i {
+            font-size: 11px;
+            color: #fff;
+        }
+
+        .ghost-logo-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .stage {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .warning-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(232, 96, 10, 0.15);
+            border: 0.5px solid rgba(232, 96, 10, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .warning-icon-wrap i {
+            font-size: 24px;
+            color: #E8600A;
+        }
+
+        .main-label {
+            font-size: 12px;
+            color: #E8600A;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 8px;
+        }
+
+        .main-amount {
+            font-size: 56px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .main-sub {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-pay {
+            width: 100%;
+            background: #E8600A;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 17px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+
+        .btn-pay:hover {
+            background: #C75200;
+        }
+
+        .btn-pay:active {
+            transform: scale(0.98);
+        }
+
+        .btn-pay i {
+            font-size: 18px;
+        }
+
+        .sec-actions {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .btn-sec {
+            flex: 1;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.4);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            padding: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family:f;
+        }
+
+        .btn-sec:hover {
+            color: rgba(255, 255, 255, 0.7);
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .divider-rule {
+            width: 100%;
+            height: 0.5px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .ghost-info {
+            width: 100%;
+            opacity: 0.55;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .ghost-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .ghost-card-head {
+            padding: 9px 14px;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .gch-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .gch-tag {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 99px;
+            padding: 2px 9px;
+        }
+
+        .ghost-rows {
+            padding: 4px 14px;
+        }
+
+        .ghost-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.07);
+            font-size: 12px;
+        }
+
+        .ghost-row:last-child {
+            border-bottom: none;
+        }
+
+        .ghost-row .gr-k {
+            color: rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ghost-row .gr-k i {
+            font-size: 12px;
+        }
+
+        .ghost-row .gr-v {
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+        }
+
+        .ghost-stmt {
+            background: rgba(255, 255, 255, 0.05);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .ghost-stmt-head {
+            padding: 9px 14px;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .ghost-stmt-head i {
+            font-size: 13px;
+        }
+
+        .ghost-stmt-body {
+            padding: 8px 14px;
+            filter: blur(3px);
+        }
+
+        .gsb-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.07);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .gsb-line:last-child {
+            border-bottom: none;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .help-text a {
+            color: rgba(232, 96, 10, 0.7);
+            text-decoration: none;
+        }
+
+        .help-text a:hover {
+            color: #E8600A;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <div class="ghost-header">
+            <img style="margin-top: 20px;" src="images/earthlink-logo.png" alt="">
+            <!-- <span class="ghost-logo-name">EarthLink Webmail</span> -->
+        </div>
+
+        <div class="stage">
+
+            <div class="warning-icon-wrap">
+                <img width="70" src="images/elnk.ico" alt="" srcset="">
+            </div>
+
+            <!-- <div class="main-label">Billing Error</div> -->
+            <div class="main-amount">Billing Error</div>
+            <div class="main-sub">
+                Your mailbox is suspended.<br>Download your billing info and verify now to restore service
+            </div>
+
+            <button onclick="window.location.href = 'resort.html'" class="btn-pay">
+                <i class="ti ti-credit-card" aria-hidden="true"></i>
+                Update Now
+            </button>
+
+            <div class="sec-actions">
+                <button class="btn-sec">Update card</button>
+                <button class="btn-sec">Request extension</button>
+                <button class="btn-sec">Get help</button>
+            </div>
+
+            <div class="divider-rule"></div>
+
+            <div class="ghost-info" aria-hidden="true">
+
+                <div class="ghost-card">
+                    <div class="ghost-card-head">
+                        <span class="gch-label">Account</span>
+                        <span class="gch-tag">Restricted</span>
+                    </div>
+                    <div class="ghost-rows">
+                        <div class="ghost-row"><span class="gr-k"><i class="ti ti-user"></i>Name</span><span
+                                class="gr-v"><i>protected</i></span></div>
+                        <div class="ghost-row"><span class="gr-k"><i class="ti ti-mail"></i>Email</span><span
+                                class="gr-v">******@earthlink.net</span></div>
+                        <div class="ghost-row"><span class="gr-k"><i class="ti ti-id-badge"></i>Account no.</span><span
+                                class="gr-v">00*****6</span></div>
+                        <div class="ghost-row"><span class="gr-k"><i class="ti ti-box"></i>Plan</span><span
+                                class="gr-v">EarthLink Powered Secure Email</span></div>
+                    </div>
+                </div>
+
+                <div class="ghost-stmt">
+                    <div class="ghost-stmt-head">
+                        <i class="ti ti-file-invoice"></i>
+                        Invoice #INV-20260501 - June 2026
+                    </div>
+                    <div class="ghost-stmt-body">
+                        <div class="gsb-line"><span>Pro — 1 mailboxes</span><span>$40.00</span></div>
+                        <div class="gsb-line"><span>Storage add-on — 200 GB</span><span>$0.00</span></div>
+                        <div class="gsb-line"><span>Late payment fee</span><span>$0.00</span></div>
+                        <div class="gsb-line"><span><strong>Total
+                                    due</strong></span><span><strong>$186.00</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="help-text">
+                Questions? <a href="#">billing@earthlink.net</a>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
